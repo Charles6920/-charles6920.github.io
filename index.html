@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charles Alliu - Cybersecurity Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.2em;
+        }
+        
+        nav {
+            background: #333;
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav a {
+            color: white;
+            margin: 0 20px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #667eea;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        h2 {
+            color: #667eea;
+            margin: 40px 0 30px 0;
+            font-size: 2.5em;
+            text-align: center;
+        }
+        
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .project-card {
+            background: #f4f4f4;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .project-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.5em;
+        }
+        
+        .project-card p {
+            margin: 10px 0;
+            color: #555;
+        }
+        
+        .tech-stack {
+            color: #666;
+            font-size: 0.9em;
+            margin: 15px 0;
+            padding: 10px;
+            background: #e8e8e8;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+        }
+        
+        .features {
+            margin: 15px 0;
+        }
+        
+        .features ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .features li {
+            padding: 5px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 15px;
+            transition: background 0.3s;
+            font-weight: bold;
+        }
+        
+        .btn:hover {
+            background: #764ba2;
+        }
+        
+        .skills {
+            background: #f9f9f9;
+            padding: 40px;
+            border-radius: 8px;
+            margin: 40px 0;
+        }
+        
+        .skills h2 {
+            color: #667eea;
+            margin-bottom: 30px;
+        }
+        
+        .skill-category {
+            margin: 25px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .skill-category h4 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .skill-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+        }
+        
+        .skill-list li {
+            padding: 8px 0;
+        }
+        
+        .skill-list li:before {
+            content: "🔹 ";
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .about {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            margin: 40px 0;
+            border-left: 5px solid #667eea;
+        }
+        
+        .about h2 {
+            margin-top: 0;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .stat-card {
+            background: #667eea;
+            color: white;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .stat-card h3 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+        }
+        
+        footer a {
+            color: #667eea;
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+        
+        footer a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+        
+        .social-links {
+            margin: 20px 0;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: #667eea;
+            border-radius: 50%;
+            line-height: 40px;
+            margin: 0 5px;
+            transition: background 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: #764ba2;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+            
+            h2 {
+                font-size: 1.8em;
+            }
+            
+            nav a {
+                margin: 0 10px;
+                font-size: 0.9em;
+            }
+            
+            .projects {
+                grid-template-columns: 1fr;
+            }
+            
+            .skill-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <h1>Charles Alliu 🔐</h1>
+        <p>Cybersecurity Developer | SIWES Student</p>
+        <p>Building secure applications with Python</p>
+    </header>
+    
+    <!-- NAVIGATION -->
+    <nav>
+        <a href="#projects">🔐 Projects</a>
+        <a href="#skills">💻 Skills</a>
+        <a href="#about">📖 About</a>
+        <a href="https://github.com/charles6920" target="_blank">🐙 GitHub</a>
+    </nav>
+    
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        
+        <!-- ABOUT SECTION -->
+        <section id="about" class="about">
+            <h2>About Me</h2>
+            <p>
+                I'm a SIWES student passionate about cybersecurity and building secure applications. 
+                I specialize in creating practical security tools that protect user data, detect threats, 
+                and educate users about security best practices.
+            </p>
+            <p style="margin-top: 15px;">
+                My projects demonstrate real-world cybersecurity implementations using Python, 
+                focusing on password security, file integrity, and network analysis.
+            </p>
+        </section>
+        
+        <!-- STATS SECTION -->
+        <div class="stats">
+            <div class="stat-card">
+                <h3>3</h3>
+                <p>Cybersecurity Projects</p>
+            </div>
+            <div class="stat-card">
+                <h3>100%</h3>
+                <p>Python</p>
+            </div>
+            <div class="stat-card">
+                <h3>SIWES</h3>
+                <p>Ready</p>
+            </div>
+        </div>
+        
+        <!-- PROJECTS SECTION -->
+        <section id="projects">
+            <h2>🔐 My Cybersecurity Projects</h2>
+            
+            <div class="projects">
+                
+                <!-- PROJECT 1 -->
+                <div class="project-card">
+                    <h3>🔑 Password Strength Analyzer</h3>
+                    <p>
+                        Analyzes password security and provides recommendations 
+                        for creating stronger passwords.
+                    </p>
+                    <div class="tech-stack">
+                        <strong>🛠️ Tech Stack:</strong> Python | Regular Expressions
+                    </div>
+                    <div class="features">
+                        <strong>Features:</strong>
+                        <ul>
+                            <li>Complexity analysis (uppercase, lowercase, numbers, symbols)</li>
+                            <li>Common password detection</li>
+                            <li>Pattern recognition (keyboard patterns, sequences)</li>
+                            <li>Actionable security recommendations</li>
+                            <li>User-friendly interface</li>
+                        </ul>
+                    </div>
+                    <a href="https://github.com/charles6920/password-strength-analyzer" class="btn" target="_blank">
+                        View Project →
+                    </a>
+                </div>
+                
+                <!-- PROJECT 2 -->
+                <div class="project-card">
+                    <h3>📁 File Integrity Monitor</h3>
+                    <p>
+                        Detects unauthorized file modifications using SHA256 
+                        cryptographic hashing for file security.
+                    </p>
+                    <div class="tech-stack">
+                        <strong>🛠️ Tech Stack:</strong> Python | Cryptography | SHA256 | JSON
+                    </div>
+                    <div class="features">
+                        <strong>Features:</strong>
+                        <ul>
+                            <li>Baseline creation (SHA256 hashing)</li>
+                            <li>File monitoring and change detection</li>
+                            <li>Real-time modification alerts</li>
+                            <li>Comprehensive change logging</li>
+                            <li>File integrity verification</li>
+                        </ul>
+                    </div>
+                    <a href="https://github.com/charles6920/file-integrity-monitor" class="btn" target="_blank">
+                        View Project →
+                    </a>
+                </div>
+                
+                <!-- PROJECT 3 -->
+                <div class="project-card">
+                    <h3>🌐 Port Scanner</h3>
+                    <p>
+                        Network security tool for scanning and identifying 
+                        open ports and active services.
+                    </p>
+                    <div class="tech-stack">
+                        <strong>🛠️ Tech Stack:</strong> Python | Socket Programming | Networking
+                    </div>
+                    <div class="features">
+                        <strong>Features:</strong>
+                        <ul>
+                            <li>Port scanning capability</li>
+                            <li>Service detection and identification</li>
+                            <li>Network vulnerability analysis</li>
+                            <li>Comprehensive reporting</li>
+                            <li>Security assessment tool</li>
+                        </ul>
+                    </div>
+                    <a href="https://github.com/charles6920/port-scanner" class="btn" target="_blank">
+                        View Project →
+                    </a>
+                </div>
+                
+            </div>
+        </section>
+        
+        <!-- SKILLS SECTION -->
+        <section id="skills" class="skills">
+            <h2>💻 Skills & Technologies</h2>
+            
+            <div class="skill-category">
+                <h4>🐍 Programming Languages</h4>
+                <ul class="skill-list">
+                    <li>Python 3</li>
+                    <li>JavaScript</li>
+                    <li>HTML/CSS</li>
+                    <li>SQL (Basic)</li>
+                </ul>
+            </div>
+            
+            <div class="skill-category">
+                <h4>🔐 Security Concepts</h4>
+                <ul class="skill-list">
+                    <li>Password Security</li>
+                    <li>Cryptographic Hashing</li>
+                    <li>File Integrity</li>
+                    <li>Network Security</li>
+                    <li>Port Scanning</li>
+                    <li>Threat Detection</li>
+                </ul>
+            </div>
+            
+            <div class="skill-category">
+                <h4>🛠️ Tools & Libraries</h4>
+                <ul class="skill-list">
+                    <li>Hashlib</li>
+                    <li>Socket</li>
+                    <li>Regular Expressions</li>
+                    <li>JSON</li>
+                    <li>Git & GitHub</li>
+                    <li>Python Virtual Env</li>
+                </ul>
+            </div>
+            
+            <div class="skill-category">
+                <h4>💼 Soft Skills</h4>
+                <ul class="skill-list">
+                    <li>Problem Solving</li>
+                    <li>Code Documentation</li>
+                    <li>Project Management</li>
+                    <li>Security Best Practices</li>
+                    <li>User Education</li>
+                </ul>
+            </div>
+        </section>
+        
+    </div>
+    
+    <!-- FOOTER -->
+    <footer>
+        <h3 style="color: white; margin-bottom: 15px;">Charles Alliu</h3>
+        <p>SIWES Cybersecurity Portfolio 🔐</p>
+        
+        <div class="social-links">
+            <a href="https://github.com/charles6920" target="_blank" title="GitHub">
+                🐙
+            </a>
+            <a href="mailto:your-email@gmail.com" title="Email">
+                ✉️
+            </a>
+        </div>
+        
+        <p style="margin-top: 20px; font-size: 0.9em;">
+            "Building secure systems, one project at a time." 🔐
+        </p>
+        
+        <p style="margin-top: 20px; font-size: 0.8em; color: #999;">
+            © 2024 Charles Alliu. All rights reserved.
+        </p>
+    </footer>
+</body>
+</html>
